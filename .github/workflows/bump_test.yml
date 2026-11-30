@@ -1,0 +1,20 @@
+name: Bump test
+on:
+  workflow_dispatch:
+    inputs:
+      action_ref:
+        description: 'zlux-builds ref'
+        default: 'zhou/fix-cli-injection'
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Bump (fixed)
+        uses: zowe-actions/zlux-builds/bump-zis-version@zhou/fix-cli-injection
+        with:
+          branch-name: zhou/test/bump-zis
+          version: minor
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
