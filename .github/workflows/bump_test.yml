@@ -18,7 +18,8 @@ jobs:
           git config --global user.name "Zowe Robot"
 
       - name: Bump (fixed)
-        uses: zowe-actions/zlux-builds/bump-zis-version@zhou/fix-cli-injection
+        #uses: zowe-actions/zlux-builds/bump-zis-version@zhou/fix-cli-injection
+        uses: zowe-actions/zlux-builds/bump-zis-version@v3.x/main
         with:
           branch-name: zhou/test/bump-zis
           version: minor
